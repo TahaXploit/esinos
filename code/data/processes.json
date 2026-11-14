@@ -1,5 +1,7 @@
 [
-	{"pid" : "P1", "arrival" : 0, "burst" : 24, "priority" : 3},
-	{"pid" : "P2", "arrival" : 0, "burst" : 3,  "priority" : 1},
-	{"pid" : "P3", "arrival" : 0, "burst" : 3, "priority" : 2}
+	{"pid": "P1", "arrival": 0, "burst": 10, "priority": 3},
+	{"pid": "P2", "arrival": 0, "burst": 1,  "priority": 1},
+	{"pid": "P3", "arrival": 0, "burst": 2,  "priority": 4},
+	{"pid": "P4", "arrival": 0, "burst": 1,  "priority": 5},
+	{"pid": "P5", "arrival": 0, "burst": 5,  "priority": 2}
 ]
