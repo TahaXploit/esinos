@@ -24,16 +24,14 @@ def _non_preemptive(procs, key): # loads processes by choice rule
     todo = sorted(procs, key=lambda checkproc: checkproc.arrival) # all proceses sorted by arrival
     t = 0
     timeline = []
-    
-    ready = [proc for proc in todo if proc.arrival<=t] # creates a list of processes that are ready to run
-    # print(ready)
 
-    chosen = min(ready, key=key) # returns one process
-    # print(chosen)
+    while (todo != []):
+        ready = [proc for proc in todo if proc.arrival<=t] # creates a list of processes that are ready to run
+        chosen = min(ready, key=key) # returns one process
+        timeline.append((chosen.pid, t, t + chosen.burst))
+        t += chosen.burst
+        todo.remove(chosen)
 
-    timeline.append((chosen.pid, t, t + chosen.burst))
-    t += chosen.burst
-    todo.remove(chosen)
     
     return timeline
 print("This prints : ", _non_preemptive(procs, lambda checkproc: checkproc.arrival))
