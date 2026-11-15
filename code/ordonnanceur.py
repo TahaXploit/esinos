@@ -2,7 +2,7 @@ import json
 from dataclasses import dataclass
 from collections import deque
 
-path = "data/processes.json"
+path = "data/test.json"
 
 # Part 1 : Loading the processes
 @dataclass
@@ -64,24 +64,38 @@ def round_robin(procs, quantum):
     timeline = []
     i = 0
 
-    while (i < len(order) and order[i].arrival <= t):
-        queue.append(order[i])
-        i += 1
-    tete = queue.popleft()
-    # queue.append(tete)
+    while (i < len (order) or queue):
 
-    tete_time = min(quantum, remaining[tete.pid])
-    timeline.append((tete.pid, t, t + tete_time))
-    t += tete_time
-    remaining[tete.pid] -= tete_time
-    print("Timeline : ",timeline, "Remaining : ", remaining)
-    # print([proc.pid for proc in queue], i)
+        while (i < len(order) and order[i].arrival <= t):
+            queue.append(order[i])
+            i += 1
+
+        if not queue:
+            next_arrival = order[i].arrival
+            timeline.append((None, t, next_arrival))
+            t = next_arrival
+            continue
+        
+            
+        tete = queue.popleft()
+        tete_time = min(quantum, remaining[tete.pid])
+        timeline.append((tete.pid, t, t + tete_time))
+        t += tete_time
+        remaining[tete.pid] -= tete_time
+
+        while (i < len(order) and order[i].arrival <= t):
+            queue.append(order[i])
+            i += 1
+
+        if remaining[tete.pid] > 0:
+            queue.append(tete)
+    
+        # print("Timeline : ",timeline, "Remaining : ", remaining)
+        # print([proc.pid for proc in queue], i)
     return timeline
 
 
 print("FCFS : ", fcfs(procs))
 print("SJF : ", sjf(procs))
 print("PRIORITY : ", priority(procs))
-print()
-print()
-print("RR : ", round_robin(procs, 2))
+print("RR qntm of 2 : ", round_robin(procs, 2))
