@@ -120,15 +120,23 @@ def moyennes(rows):
     reponse = sum([r["reponse"] for r in rows]) / n
     return attente, sejour, reponse
 
-rows = metrics(procs, round_robin(procs, 2))
-print(moyennes(rows))
-# print("FCFS : ", fcfs(procs))
-# print("SJF : ", sjf(procs))
-# print("PRIORITY : ", priority(procs))
-# print("RR qntm of 2 : ", round_robin(procs, 2))
-#print(round_robin(procs, 2))
-#print()
-#print()
-#print(metrics(procs, round_robin(procs, 2)))
-#print()
 
+def gantt(timeline):
+    haut = "|"
+    bas = ""
+    for pid, start, end in timeline:
+        nom = "--" if pid is None else pid
+        haut += f" {nom} |"
+        bas += f"{start:<5}"
+    bas += str(timeline[-1][2])
+    print(haut)
+    print(bas)
+
+
+rows = metrics(procs, round_robin(procs, 2))
+
+
+print("FCFS");  gantt(fcfs(procs))
+print("SJF");   gantt(sjf(procs))
+print("PRIORITY");  gantt(priority(procs))
+print("RR q=2");    gantt(round_robin(procs, 2))
