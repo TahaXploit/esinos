@@ -64,7 +64,7 @@ def round_robin(procs, quantum):
     timeline = []
     i = 0
 
-    while (i < len (order) or queue):
+    while (i < len(order) or queue):
 
         while (i < len(order) and order[i].arrival <= t):
             queue.append(order[i])
@@ -94,8 +94,41 @@ def round_robin(procs, quantum):
         # print([proc.pid for proc in queue], i)
     return timeline
 
+def metrics(procs, timeline):
+    rows = []
+    for proc in procs:
+        slices = [(start, end) for pid, start, end in timeline if pid == proc.pid]
+        completion = slices[-1][1]
 
-print("FCFS : ", fcfs(procs))
-print("SJF : ", sjf(procs))
-print("PRIORITY : ", priority(procs))
-print("RR qntm of 2 : ", round_robin(procs, 2))
+        t_sejour = completion - proc.arrival
+        t_attente = t_sejour - proc.burst
+        t_reponse = slices[0][0] - proc.arrival
+        rows.append({
+            "pid": proc.pid,
+            "completion": completion,
+            "sejour": t_sejour,
+            "attente": t_attente,
+            "reponse": t_reponse,
+        })
+        # print(f"Process : {proc.pid} Completion time : {completion} T.sejour : {t_sejour} T.attente : {t_attente} T.reponse {t_reponse}")
+    return rows
+
+def moyennes(rows):
+    n = len(rows)
+    attente = sum([a["attente"] for a in rows]) / n
+    sejour = sum([s["sejour"] for s in rows]) / n
+    reponse = sum([r["reponse"] for r in rows]) / n
+    return attente, sejour, reponse
+
+rows = metrics(procs, round_robin(procs, 2))
+print(moyennes(rows))
+# print("FCFS : ", fcfs(procs))
+# print("SJF : ", sjf(procs))
+# print("PRIORITY : ", priority(procs))
+# print("RR qntm of 2 : ", round_robin(procs, 2))
+#print(round_robin(procs, 2))
+#print()
+#print()
+#print(metrics(procs, round_robin(procs, 2)))
+#print()
+
