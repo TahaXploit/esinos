@@ -132,11 +132,22 @@ def gantt(timeline):
     print(haut)
     print(bas)
 
+def report(procs, timeline):
+    gantt(timeline)
+    print()
 
-rows = metrics(procs, round_robin(procs, 2))
+    rows = metrics(procs, timeline)
+    print(f"{'PID':<6}{'Fin':>6}{'Sejour':>8}{'Attente':>9}{'Reponse':>9}")
+    for r in rows:
+        print(f"{r['pid']:<6}{r['completion']:>6}{r['sejour']:>8}{r['attente']:>9}{r['reponse']:>9}")
+
+    attente, sejour, reponse = moyennes(rows)
+    print(f"Attente moyenne : {attente:.2f}  "
+          f"Sejour moyen : {sejour:.2f}  "
+          f"Reponse moyenne : {reponse:.2f}")       
 
 
-print("FCFS");  gantt(fcfs(procs))
-print("SJF");   gantt(sjf(procs))
-print("PRIORITY");  gantt(priority(procs))
-print("RR q=2");    gantt(round_robin(procs, 2))
+print("=== FCFS ===");      report(procs, fcfs(procs));     print()
+print("=== SJF ===");       report(procs, sjf(procs));      print()
+print("=== PRIORITY ===");  report(procs, priority(procs)); print()
+print("=== RR q=4 ===");    report(procs, round_robin(procs, 4)); print()
