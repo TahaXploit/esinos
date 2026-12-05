@@ -105,9 +105,11 @@ def fifo_pas_a_pas(references, nb_cadres):
     return defauts
     
 
-print(fifo([7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1], 3))
-print(lru([7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1], 3))
-print(optimal([7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1], 3))
-print(f"h = 80 % : EAT = {eat(0.80):.2f} ns")
-print(f"h = 99 % : EAT = {eat(0.99):.2f} ns")
+chaine = [7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1]
+print(f"\nChaine : {chaine}, 3 cadres")
+print(f"  FIFO    : {fifo(chaine, 3)} defauts")
+print(f"  LRU     : {lru(chaine, 3)} defauts")
+print(f"  Optimal : {optimal(chaine, 3)} defauts")
+print(f"  h = 80 % : EAT = {eat(0.80):.2f} ns")
+print(f"  h = 99 % : EAT = {eat(0.99):.2f} ns")
 fifo_pas_a_pas([7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1], 3)
