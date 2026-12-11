@@ -17,7 +17,7 @@ def demo_ordonnancement():
     quantum = int(input("\nQuantum pour RR (ex: 4) : "))
     print(f"\n=== RR q={quantum} ===")
     ordonnanceur.report(procs, ordonnanceur.round_robin(procs, quantum))
-
+    
 def demo_memoire():
     """Sous-menu de la partie memoire."""
     while True:
